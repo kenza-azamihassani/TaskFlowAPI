@@ -1,3 +1,4 @@
+import os
 from fastapi import Request
 from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.util import get_remote_address
@@ -5,13 +6,18 @@ from slowapi.errors import RateLimitExceeded
 from fastapi import FastAPI, HTTPException
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
-
 from app.database import engine
+
+IS_PRODUCTION = os.getenv("APP_ENV", "development") == "production"
 
 app = FastAPI(
     title="TaskFlowAPI",
     description="Secure multi-user task management API",
-    version="1.0.0"
+    version="1.0.0",
+    debug=False,
+    docs_url=None if IS_PRODUCTION else "/docs",
+    redoc_url=None if IS_PRODUCTION else "/redoc",
+    openapi_url=None if IS_PRODUCTION else "/openapi.json"
 )
 
 limiter = Limiter(key_func=get_remote_address)
