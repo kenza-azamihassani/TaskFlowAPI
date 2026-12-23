@@ -5,13 +5,17 @@ rootdir: C:\Users\HP\TaskFlowAPI
 configfile: pytest.ini
 testpaths: tests
 plugins: anyio-4.16.0
-collecting ... collected 5 items
+collecting ... collected 9 items
 
-tests/test_api.py::test_home PASSED                                      [ 20%]
-tests/test_api.py::test_health PASSED                                    [ 40%]
-tests/test_api.py::test_database_health PASSED                           [ 60%]
-tests/test_api.py::test_profile_without_token PASSED                     [ 80%]
-tests/test_api.py::test_tasks_without_token PASSED                       [100%]
+tests/test_api.py::test_home PASSED                                      [ 11%]
+tests/test_api.py::test_health PASSED                                    [ 22%]
+tests/test_api.py::test_database_health PASSED                           [ 33%]
+tests/test_api.py::test_profile_without_token PASSED                     [ 44%]
+tests/test_api.py::test_tasks_without_token PASSED                       [ 55%]
+tests/test_security.py::test_create_task_requires_authentication PASSED  [ 66%]
+tests/test_security.py::test_update_task_requires_authentication PASSED  [ 77%]
+tests/test_security.py::test_delete_task_requires_authentication PASSED  [ 88%]
+tests/test_security.py::test_register_rejects_invalid_input PASSED       [100%]
 
 ============================== warnings summary ===============================
 .venv\Lib\site-packages\fastapi\testclient.py:1
@@ -19,4 +23,4 @@ tests/test_api.py::test_tasks_without_token PASSED                       [100%]
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 5 passed, 1 warning in 1.67s =========================
+======================== 9 passed, 1 warning in 1.28s =========================
