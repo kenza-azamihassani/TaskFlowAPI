@@ -11,7 +11,7 @@ DATABASE_URL = URL.create(
     drivername="postgresql+psycopg2",
     username="taskflow_user",
     password=os.environ["POSTGRES_PASSWORD"],
-    host="127.0.0.1",
+    host=os.getenv("POSTGRES_HOST", "127.0.0.1"),
     port=5432,
     database="taskflow"
 )
