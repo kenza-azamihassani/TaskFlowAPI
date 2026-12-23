@@ -130,3 +130,15 @@ Engineering Student
 Digital Development and Cybersecurity
 
 Academic Project - 2026/2027
+## OWASP API Security
+
+| Risk | Security control |
+|---|---|
+| Broken Object Level Authorization | Ownership verification |
+| Broken Authentication | JWT expiration and password hashing |
+| Security Misconfiguration | Swagger disabled in production |
+| Unrestricted Resource Consumption | Login rate limiting |
+
+Access tokens expire after 30 minutes.
+Sensitive configuration is stored in environment variables.
+API documentation is available in development mode only.
