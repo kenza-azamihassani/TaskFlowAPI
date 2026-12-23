@@ -106,3 +106,94 @@ def login(
 @app.get("/me", response_model=UserResponse)
 def get_profile(user: User = Depends(get_current_user)):
     return user
+from app.models import Task
+from app.schemas import TaskCreate, TaskUpdate, TaskResponse
+
+
+@app.post("/tasks", response_model=TaskResponse, status_code=201)
+def create_task(
+    data: TaskCreate,
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user)
+):
+    task = Task(
+        title=data.title,
+        description=data.description,
+        owner_id=user.id
+    )
+
+    db.add(task)
+    db.commit()
+    db.refresh(task)
+
+    return task
+
+
+@app.get("/tasks", response_model=list[TaskResponse])
+def get_tasks(
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user)
+):
+    return db.query(Task).filter(
+        Task.owner_id == user.id
+    ).all()
+
+
+def find_user_task(task_id, db, user):
+    task = db.query(Task).filter(
+        Task.id == task_id,
+        Task.owner_id == user.id
+    ).first()
+
+    if not task:
+        raise HTTPException(
+            status_code=404,
+            detail="Task not found"
+        )
+
+    return task
+
+
+@app.get("/tasks/{task_id}", response_model=TaskResponse)
+def get_task(
+    task_id: int,
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user)
+):
+    return find_user_task(task_id, db, user)
+
+
+@app.patch("/tasks/{task_id}", response_model=TaskResponse)
+def update_task(
+    task_id: int,
+    data: TaskUpdate,
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user)
+):
+    task = find_user_task(task_id, db, user)
+
+    if data.title is not None:
+        task.title = data.title
+
+    if "description" in data.model_fields_set:
+        task.description = data.description
+
+    if data.completed is not None:
+        task.completed = data.completed
+
+    db.commit()
+    db.refresh(task)
+
+    return task
+
+
+@app.delete("/tasks/{task_id}", status_code=204)
+def delete_task(
+    task_id: int,
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user)
+):
+    task = find_user_task(task_id, db, user)
+
+    db.delete(task)
+    db.commit()
