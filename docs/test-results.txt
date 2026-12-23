@@ -5,16 +5,18 @@ rootdir: C:\Users\HP\TaskFlowAPI
 configfile: pytest.ini
 testpaths: tests
 plugins: anyio-4.16.0
-collecting ... collected 9 items
+collecting ... collected 11 items
 
-tests/test_api.py::test_home PASSED                                      [ 11%]
-tests/test_api.py::test_health PASSED                                    [ 22%]
-tests/test_api.py::test_database_health PASSED                           [ 33%]
-tests/test_api.py::test_profile_without_token PASSED                     [ 44%]
-tests/test_api.py::test_tasks_without_token PASSED                       [ 55%]
-tests/test_security.py::test_create_task_requires_authentication PASSED  [ 66%]
-tests/test_security.py::test_update_task_requires_authentication PASSED  [ 77%]
-tests/test_security.py::test_delete_task_requires_authentication PASSED  [ 88%]
+tests/test_api.py::test_home PASSED                                      [  9%]
+tests/test_api.py::test_health PASSED                                    [ 18%]
+tests/test_api.py::test_database_health PASSED                           [ 27%]
+tests/test_api.py::test_profile_without_token PASSED                     [ 36%]
+tests/test_api.py::test_tasks_without_token PASSED                       [ 45%]
+tests/test_jwt.py::test_expired_jwt_is_rejected PASSED                   [ 54%]
+tests/test_jwt.py::test_api_rejects_expired_jwt PASSED                   [ 63%]
+tests/test_security.py::test_create_task_requires_authentication PASSED  [ 72%]
+tests/test_security.py::test_update_task_requires_authentication PASSED  [ 81%]
+tests/test_security.py::test_delete_task_requires_authentication PASSED  [ 90%]
 tests/test_security.py::test_register_rejects_invalid_input PASSED       [100%]
 
 ============================== warnings summary ===============================
@@ -23,4 +25,4 @@ tests/test_security.py::test_register_rejects_invalid_input PASSED       [100%]
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 9 passed, 1 warning in 1.28s =========================
+======================== 11 passed, 1 warning in 1.61s ========================
